@@ -9,7 +9,10 @@ $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 $public_pages = ['login.php', 'setup.php'];
 
-$current = basename($_SERVER['PHP_SELF']);
+// SCRIPT_NAME es el script que realmente se está ejecutando. No usar PHP_SELF:
+// incluye el path info de la URL (por ejemplo /dashboard.php/login.php) y
+// permitía saltear el control de acceso haciéndose pasar por una página pública.
+$current = basename($_SERVER['SCRIPT_NAME']);
 
 // Si todavía no existe ningún usuario, forzar la configuración inicial
 // (primer acceso tras instalar el .deb, sin importar si fue por terminal

@@ -12,7 +12,7 @@ set -euo pipefail
 umask 002
 
 PKG_NAME="risingbiz"
-VERSION="1.0.4"
+VERSION="1.0.5"
 ARCH="all"
 MAINTAINER="Francisco Galaso <franciscogalaso@rising-arrow.com>"
 PROJECT_DIR="$(pwd)"
