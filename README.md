@@ -17,6 +17,8 @@ Las contraseñas se guardan con hash, nunca en texto plano.
 
 Instalada desde el paquete `.deb`, la aplicación se abre en el navegador en `risingbiz.local`. El paquete ubica el código en `/usr/share/risingbiz`, la configuración en `/etc/risingbiz` y los datos en `/var/lib/risingbiz`, separados del código.
 
+El sitio está pensado para uso local: el servidor solo acepta pedidos que vienen del propio equipo (`Require local` en `/etc/apache2/sites-available/risingbiz.conf`). Desde otros dispositivos de la red responde con un error 403.
+
 En desarrollo, si no existe `/etc/risingbiz/config.php`, la aplicación usa `storage/database.sqlite`. Ese archivo no se sube al repositorio.
 
 La base de datos tiene cinco tablas: `clientes`, `productos`, `movimientos`, `usuarios` e `insumos` (ver `schema.sql`).
@@ -58,4 +60,4 @@ Desarrollado por Francisco Galaso, [Rising Arrow](https://rising-arrow.com).
 
 ---
 
-**English summary:** RisingBiz is a small-business management web app (clients, products, sales and supplies) bundled with RisingOS. It is written in PHP with SQLite and served by Apache. It includes a first-run setup wizard that creates the administrator from the browser, user management and a dashboard with sales, profit, balance and supplies. Install with `sudo apt install risingbiz` from the RisingOS APT repository, or build the package with `bash deb-support/build-deb.sh`. Licensed under GPL-3.0-or-later.
+**English summary:** RisingBiz is a small-business management web app (clients, products, sales and supplies) bundled with RisingOS. It is written in PHP with SQLite and served by Apache, and it only accepts connections from the local machine. It includes a first-run setup wizard that creates the administrator from the browser, user management and a dashboard with sales, profit, balance and supplies. Install with `sudo apt install risingbiz` from the RisingOS APT repository, or build the package with `bash deb-support/build-deb.sh`. Licensed under GPL-3.0-or-later.

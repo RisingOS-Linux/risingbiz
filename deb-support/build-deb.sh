@@ -12,7 +12,7 @@ set -euo pipefail
 umask 002
 
 PKG_NAME="risingbiz"
-VERSION="1.0.5"
+VERSION="1.0.6"
 ARCH="all"
 MAINTAINER="Francisco Galaso <franciscogalaso@rising-arrow.com>"
 PROJECT_DIR="$(pwd)"
@@ -98,7 +98,7 @@ cat > "${PKG_DIR}/etc/apache2/sites-available/${PKG_NAME}.conf" << EOF
 
     <Directory /usr/share/${PKG_NAME}/public>
         AllowOverride All
-        Require all granted
+        Require local
     </Directory>
 
     ErrorLog \${APACHE_LOG_DIR}/${PKG_NAME}_error.log
